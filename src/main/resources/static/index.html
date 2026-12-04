@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183f34"><title>Acervo — Arquivo técnico</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+<script type="module" src="scene.js"></script>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="./"><i class="mark" aria-hidden="true"></i>acervo</a><span class="department">Gestão de documentação</span><button id="new" class="primary"><b aria-hidden="true">＋</b> Cadastrar produto</button></div></header>
+<main>
+<section class="hero"><div class="intro"><span class="eyebrow"><i></i> DOCUMENTAÇÃO INDUSTRIAL</span><h1>Arquivo técnico<span>.</span></h1><p>Consulte a ficha de cada produto e acompanhe<br class="wide"> seus documentos de produção.</p></div>
+<figure><div id="drawing" aria-label="Ilustração de um conjunto mecânico em vista explodida" role="img"></div><figcaption>FIG. 01 <span>/</span> VISTA EXPLODIDA</figcaption></figure></section>
+<section class="lookup"><div><h2>Consultar produto</h2><p>Localize a ficha pelo número de série.</p></div><form id="search"><label for="serial">Número de série</label><div class="searchbox"><input id="serial" required maxlength="50" placeholder="Digite o número de série"><button class="ink">Consultar <span aria-hidden="true">→</span></button></div></form></section>
+<p id="status" role="status"></p>
+<section id="record" hidden aria-label="Ficha do produto"><div class="section-head"><div><small>FICHA DO PRODUTO</small><h2 id="model"></h2></div><button id="edit">Editar produto</button></div><dl id="details"></dl><div class="section-head"><h3>Documentos técnicos</h3><button id="attach">Vincular documento</button></div><div id="docs"></div><h3>Certificados</h3><div id="certs"></div></section>
+<section class="recent"><div class="section-head"><h2>Consultas recentes</h2><small>NESTE NAVEGADOR</small></div><div id="history"></div></section>
+</main>
+<dialog id="editor"><form id="entry"><div class="section-head"><h2 id="dialogTitle"></h2><button type="button" id="cancel" aria-label="Fechar">×</button></div><div id="fields"></div><p role="alert" id="problem"></p><button class="primary" id="save">Salvar</button></form></dialog>
+</body></html>

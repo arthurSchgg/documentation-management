@@ -1,5 +1,6 @@
 package br.com.gestao_documentacao.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -18,6 +19,7 @@ public class DocumentoTecnico {
 
     @ManyToOne
     @JoinColumn(name = "produto_id", nullable = false)
+    @JsonIgnore
     private Produto produto;
 
     @Column(nullable = false, length = 30)

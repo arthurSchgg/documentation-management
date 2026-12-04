@@ -1,5 +1,6 @@
 package br.com.gestao_documentacao.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -20,6 +21,7 @@ public class Certificado {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "produto_id", nullable = false)
+    @JsonIgnore
     private Produto produto;
 
     @Column(nullable = false, length = 50, name = "numero_emissao", unique = true)
