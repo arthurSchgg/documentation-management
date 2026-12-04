@@ -23,6 +23,7 @@ public class ProdutoController implements ProdutoControllerDoc {
         this.service = service;
     }
 
+    @Override
     @PostMapping
     public ResponseEntity<ProdutoResponseDTO> cadastrar(@Valid @RequestBody ProdutoRequestDTO dto) {
 
@@ -37,6 +38,7 @@ public class ProdutoController implements ProdutoControllerDoc {
         return ResponseEntity.created(uri).body(newProduto);
     }
 
+    @Override
     @PostMapping("/{numeroSerie}/documentos")
     public ResponseEntity<ProdutoResponseDTO> vincularDocumento(@PathVariable String numeroSerie, @RequestBody @Valid DocumentoTecnicoRequestDTO dto) {
 
@@ -50,6 +52,7 @@ public class ProdutoController implements ProdutoControllerDoc {
         return ResponseEntity.created(uri).body(produto);
     }
 
+    @Override
     @GetMapping("/{numeroSerie}")
     public ResponseEntity<ProdutoResponseDTO> buscarPeloNumeroSerie(@Valid @PathVariable String numeroSerie) {
 
@@ -57,6 +60,7 @@ public class ProdutoController implements ProdutoControllerDoc {
 
     }
 
+    @Override
     @PutMapping("/{numeroSerie}")
     public ResponseEntity<ProdutoResponseDTO> atualizarProdutoCompleto(@Valid @PathVariable String numeroSerie, @RequestBody ProdutoRequestDTO dto) {
 
@@ -64,6 +68,7 @@ public class ProdutoController implements ProdutoControllerDoc {
 
     }
 
+    @Override
     @DeleteMapping("/{numeroSerie}/documentos/{documentoId}")
     public ResponseEntity<Void> excluirDocumento(@PathVariable String numeroSerie, @PathVariable Long documentoId) {
 
