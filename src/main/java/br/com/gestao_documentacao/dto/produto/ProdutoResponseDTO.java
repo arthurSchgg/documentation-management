@@ -8,6 +8,7 @@ import java.util.Set;
 
 /**
  * Classe para mapear as respostas do Produto
+ * @param id Identificador único do produto
  * @param numeroSerie do produto
  * @param modelo do produto
  * @param linhaProducao do produto
@@ -15,6 +16,8 @@ import java.util.Set;
  * @param certificados relacionados ao produto
  */
 public record ProdutoResponseDTO (
+
+        Long id,
 
         String numeroSerie,
 

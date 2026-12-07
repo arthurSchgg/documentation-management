@@ -12,6 +12,7 @@ public class ProdutoMapper {
 
     public ProdutoResponseDTO toResponseDTO(Produto produto) {
         return new ProdutoResponseDTO(
+                produto.getId(),
                 produto.getNumeroSerie(),
                 produto.getModelo(),
                 produto.getLinhaProducao(),
@@ -30,21 +31,6 @@ public class ProdutoMapper {
         produto.setDataFabricacao(requestDTO.dataFabricacao());
 
         return produto;
-    }
-
-    public List<ProdutoResponseDTO> toResponseList(List<Produto> produtos){
-        return produtos.stream()
-                .map(this::toResponseDTO)
-                .toList();
-    }
-
-    public void updateEntity(ProdutoRequestDTO requestDTO, Produto produto) {
-
-        produto.setNumeroSerie(requestDTO.numeroSerie());
-        produto.setModelo(requestDTO.modelo());
-        produto.setLinhaProducao(requestDTO.linhaProducao());
-        produto.setDataFabricacao(requestDTO.dataFabricacao());
-
     }
 
 }
